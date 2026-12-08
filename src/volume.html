@@ -1,0 +1,37 @@
+<div class="d-flex h-100 w-100">
+  {{#if audioDevices().length > 0}}
+    <div class="d-flex audio-devices h-100 layout-{{ config.orientation || 'vertical' }}">
+      {{#each audioDevices()}}
+        <div class="audio-device d-flex">
+          <div class="volume-wrapper {{ config.orientation === 'vertical' ? 'order-2' : '' }}">
+            <div class="volume">
+              <input type="range" min="0" max="100" data-block-view-swipe="true"
+                data-volume-device-id="{{ this.id }}" value="{{ this.volumePercent }}" />
+            </div>
+          </div>
+          <div class="details {{ config.orientation === 'vertical' ? 'order-1' : '' }}">
+            <div class="buttons">
+              <div class="btn-group" role="group">
+                <button class="btn btn-secondary mute-btn" data-mute-device-id="{{ this.id }}">
+                  {{#if this.isMuted}}<i class="fas fa-volume-mute"></i>{{/if}}
+                  {{#if !this.isMuted}}<i class="fas fa-volume-up"></i>{{/if}}
+                </button>
+              </div>
+            </div>
+            <div class="name" data-device-id="{{ this.id }}">
+              <span class="name-text">{{ this.displayName || this.name }}</span>
+              {{#if this.nameBadge}}
+                <div class="badge text-bg-primary sublabel name-badge">
+                  {{ this.nameBadge }}
+                </div>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+  {{#if audioDevices().length === 0}}
+    <div class="no-audio-devices">No audio output devices found.</div>
+  {{/if}}
+</div>

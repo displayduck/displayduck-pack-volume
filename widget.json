@@ -1,0 +1,41 @@
+{
+  "icon": "img/icon.png",
+  "name": "Volume Control",
+  "description": "Control system output devices and Windows mixer sessions.",
+  "assets": ["img"],
+  "version": "1.0.0",
+  "widgets": [
+    {
+      "category": "audio",
+      "id": "volume",
+      "icon": "img/icon.png",
+      "name": "Volume Slider",
+      "description": "Control system volume and see the current volume level.",
+      "platform": "windows",
+      "minWidth": 200,
+      "minHeight": 200,
+      "config": {
+        "vendor": {
+          "label": "Source",
+          "subLabel": "Choose system output devices or Windows mixer sessions.",
+          "type": "select",
+          "options": ["System", "Mixer"],
+          "defaultValue": "System"
+        },
+        "orientation": {
+          "label": "Orientation",
+          "subLabel": "Choose how multiple volume controls are arranged.",
+          "type": "select",
+          "options": ["horizontal", "vertical"],
+          "defaultValue": "vertical"
+        },
+        "regexFilter": {
+          "label": "Name filter",
+          "subLabel": "Optional regular expression used to filter and shorten device names.",
+          "type": "string",
+          "defaultValue": ""
+        }
+      }
+    }
+  ]
+}

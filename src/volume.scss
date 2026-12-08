@@ -1,0 +1,68 @@
+.audio-devices {
+  --device-min-width: 150px;
+  --device-width: clamp(var(--device-min-width), calc(var(--host-width) / 6), 200px);
+  overflow-y: auto;
+  font-size: clamp(24px, calc(var(--device-width) / 5), 200px);
+
+  &.layout-horizontal {
+    overflow-y: hidden;
+    justify-content: start;
+    .audio-device {
+      flex-direction: column;
+      justify-content: center;
+      width: var(--device-width);
+      max-width: var(--device-width);
+      min-width: var(--device-min-width);
+      height: var(--host-height);
+      .volume-wrapper { display: flex; justify-content: center; width: 100%; flex-grow: 1; overflow: hidden; }
+      .volume { position: relative; overflow: hidden; width: calc(var(--device-width) / 3); height: 80%; }
+      .details { display: flex; align-items: center; flex-direction: column; font-size: .8em; max-width: 100%; }
+      .name { text-align: center; max-width: 80%; }
+    }
+  }
+
+  &.layout-vertical {
+    flex-direction: column;
+    width: 100%;
+    padding: .5em;
+    .audio-device { flex-direction: column; justify-content: center; min-height: 4.5em; }
+    .details { display: flex; flex-direction: row; align-items: center; justify-content: start; margin-bottom: .5em; }
+    .buttons, .name { margin-right: .5em; }
+    .name { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: space-between; overflow: hidden; white-space: nowrap; text-transform: capitalize; }
+    .name-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .volume-wrapper { flex-grow: 1; }
+    .volume { height: 2em; width: 100%; }
+  }
+
+  .volume-wrapper { position: relative; }
+  .volume input[type='range'] {
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: .35em;
+    overflow: hidden;
+    background: rgba(255,255,255,.2);
+    cursor: row-resize;
+  }
+  .layout-horizontal .volume input[type='range'] {
+    width: calc(var(--host-height) * .8);
+    height: calc(var(--device-width) / 3);
+    transform: translate(-50%, -50%) rotate(-90deg);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    cursor: ns-resize;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 0;
+    box-shadow: -80rem 0 0 80rem rgba(255,255,255,.4);
+  }
+  .details .btn { font-size: 1em; }
+  .name-badge { flex-shrink: 0; }
+  .no-audio-devices { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; opacity: .75; }
+}
